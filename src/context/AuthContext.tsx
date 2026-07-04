@@ -82,10 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUsers(updatedUsers);
     await AsyncStorage.setItem(STORAGE_KEYS.users, JSON.stringify(updatedUsers));
 
-    const safeUser: AuthUser = { name: newRecord.name, email: newRecord.email };
-    setUser(safeUser);
-    await AsyncStorage.setItem(STORAGE_KEYS.user, JSON.stringify(safeUser));
-
+    // Do not auto-sign-in after signup. Only register the account and return success.
     return { success: true };
   };
 

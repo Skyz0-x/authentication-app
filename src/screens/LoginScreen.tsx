@@ -11,10 +11,12 @@ import { isValidEmail } from '../utils/validators';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
 
-export function LoginScreen({ navigation }: Props) {
+export function LoginScreen({ navigation, route }: Props) {
   const { login } = useAuth();
-
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState<string>(() => {
+    // Prefill email when provided via navigation (e.g., after signup)
+    return (route.params as any)?.email ?? '';
+  });
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [emailError, setEmailError] = useState<string | undefined>();

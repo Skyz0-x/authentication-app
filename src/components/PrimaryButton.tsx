@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 6,
+    paddingHorizontal: 20,
   },
   solidButton: {
     backgroundColor: '#C01E30',

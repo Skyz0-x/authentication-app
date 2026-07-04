@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
-import { Image, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View, Modal } from 'react-native';
 import { FormInput } from '../components/FormInput';
 import { PrimaryButton } from '../components/PrimaryButton';
 import { ScreenBackground } from '../components/ScreenBackground';
@@ -26,6 +26,7 @@ export function SignupScreen({ navigation }: Props) {
   const [confirmPasswordError, setConfirmPasswordError] = useState<string | undefined>();
   const [generalError, setGeneralError] = useState<string | undefined>();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const handleSignup = async () => {
     setGeneralError(undefined);
@@ -72,6 +73,9 @@ export function SignupScreen({ navigation }: Props) {
 
     if (!result.success) {
       setGeneralError(result.error ?? 'Unable to create account.');
+    } else {
+      // After successful signup, show success modal and require the user to sign in.
+      setShowSuccessModal(true);
     }
   };
 
@@ -158,6 +162,28 @@ export function SignupScreen({ navigation }: Props) {
               variant="ghost"
             />
           </View>
+          <Modal
+            visible={showSuccessModal}
+            transparent
+            animationType="fade"
+            onRequestClose={() => setShowSuccessModal(false)}
+          >
+            <View style={styles.modalOverlay}>
+              <View style={styles.modalContent}>
+                <Text style={styles.modalTitle}>Account Created</Text>
+                <Text style={styles.modalMessage}>Your account was created successfully. Please sign in to continue.</Text>
+                <View style={styles.modalButtonWrapper}>
+                  <PrimaryButton
+                    title="Go to Login"
+                    onPress={() => {
+                      setShowSuccessModal(false);
+                      navigation.navigate('Login', { email });
+                    }}
+                  />
+                </View>
+              </View>
+            </View>
+          </Modal>
         </ScrollView>
       </SafeAreaView>
     </ScreenBackground>
@@ -206,5 +232,36 @@ const styles = StyleSheet.create({
     color: '#D92D20',
     marginBottom: 8,
     fontSize: 13,
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
+  modalContent: {
+    width: '100%',
+    maxWidth: 420,
+    backgroundColor: '#ffffff',
+    borderRadius: 16,
+    padding: 20,
+    alignItems: 'center',
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#101828',
+    marginBottom: 8,
+  },
+  modalMessage: {
+    color: '#344054',
+    fontSize: 14,
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  modalButtonWrapper: {
+    width: '60%',
+    minWidth: 200,
   },
 });

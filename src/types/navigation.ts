@@ -1,5 +1,5 @@
 export type AuthStackParamList = {
-  Login: undefined;
+  Login: { email?: string } | undefined;
   Signup: undefined;
 };
 
